@@ -12,9 +12,9 @@ Deadline: **31 Dec 2026**. Plan: `CLAUDE.md` (v9). Long-term vision: `docs/FULL_
 ## Status
 | Day | Date | Work | Status |
 |---|---|---|---|
-| 1 | 8 Dec | Setup, coming-soon page, GitHub, Supabase, Netlify | in progress (local done) |
-| 2 | 9 Dec | Design system + /styleguide | next |
-| 3 | 10 Dec | Login + auth | |
+| 1 | 8 Dec | Setup, coming-soon page, GitHub, Supabase | done (Netlify link waits for 1 user click) |
+| 2 | 9 Dec | Design system + /styleguide | done |
+| 3 | 10 Dec | Login + auth | next |
 | 4 | 11 Dec | Database + RLS + 64 districts | |
 | 5–6 | 12–13 Dec | Dashboard, create trip, invite/join | |
 | 7–8 | 14–15 Dec | Confirmation, voting, itinerary, packing | |
@@ -26,4 +26,5 @@ Deadline: **31 Dec 2026**. Plan: `CLAUDE.md` (v9). Long-term vision: `docs/FULL_
 | 22–24 | 29–31 Dec | Buffer, README, launch | |
 
 ## Known issues
-- none yet
+- Netlify import needs the user to click "GitHub" once (popup blocked in the in-app browser)
+- Supabase project: tourbuzz-bd (ref qblszzavwfvhrsqfhnhq, Singapore, org TourBuzz, Free); RLS auto-on for new tables; API grants done in migrations

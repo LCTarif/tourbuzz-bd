@@ -1,12 +1,15 @@
 @import "tailwindcss";
 
 /*
- * TourBuzz BD — Jungle Expedition tokens (Day 1 starter set).
- * Day 2 expands this into the full design system. Components use the
- * semantic tokens (--bg, --surface, ...) and never raw hex values.
+ * TourBuzz BD — "Jungle Expedition" design tokens.
+ * Components use the SEMANTIC tokens (--bg, --surface, --text, ...) only.
+ * Theme: <html data-theme="light|dark">, set before paint by the theme script in layout.tsx.
  */
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
 :root {
-  /* Brand palette */
+  /* ---------- Brand palette ---------- */
   --forest-900: #0f3d2e;
   --moss-600: #3e7b4f;
   --leaf-400: #6baa5a;
@@ -16,50 +19,110 @@
   --clay-600: #b5651d;
   --paper-50: #f6efdf;
   --paper-100: #ede3cc;
+  --paper-200: #e2d5b8;
   --ink-900: #1e2a24;
   --monsoon-600: #c0392b;
 
-  /* Semantic tokens: "Paper" (light) mode */
+  /* ---------- Semantic tokens: "Paper" (light) ---------- */
   --bg: var(--paper-50);
   --surface: var(--paper-100);
+  --surface-raised: #f3e9d3;
+  --surface-sunken: var(--paper-200);
   --text: var(--ink-900);
   --text-muted: #4f5d55;
   --line: rgb(30 42 36 / 0.22);
-  --accent: var(--tea-400);
+  --line-strong: rgb(30 42 36 / 0.5);
+  --accent: #7a5c0c; /* tea gold, darkened for AA text contrast on paper */
+  --accent-fill: var(--tea-400);
   --cta: var(--sunrise-500);
+  --cta-text: #2a1606;
+  --primary: var(--moss-600);
+  --primary-text: #fbf7ee;
+  --success: #2f6b3d;
+  --info: #17606e; /* river teal, darkened for AA text */
+  --danger: #a93226; /* monsoon red, darkened for AA text */
+  --danger-text: #fff6f2;
   --stamp: #a8461f;
-  --shadow-paper: 2px 3px 0 rgb(30 42 36 / 0.16);
+  --stamp-good: #2f6b3d;
   --mist: #fbf7ee;
+  --focus: var(--river-600);
+  --shadow-paper: 2px 3px 0 rgb(30 42 36 / 0.16);
+  --shadow-lift: 3px 5px 0 rgb(30 42 36 / 0.18);
+  --firefly: transparent;
+
+  /* ---------- Shape (mixed on purpose, never one radius for all) ---------- */
+  --radius-ticket: 6px;
+  --radius-control: 10px;
+  --radius-chip: 999px;
 }
 
-@media (prefers-color-scheme: dark) {
-  /* "Night Jungle" */
-  :root {
-    --bg: #0b1a14;
-    --surface: #12261d;
-    --text: #ede6d3;
-    --text-muted: #a8b5a0;
-    --line: rgb(237 230 211 / 0.18);
-    --stamp: #e8d77a;
-    --shadow-paper: 2px 3px 0 rgb(0 0 0 / 0.45);
-    --mist: #8fa597;
-  }
+[data-theme="dark"] {
+  /* ---------- "Night Jungle" ---------- */
+  --bg: #0b1a14;
+  --surface: #12261d;
+  --surface-raised: #183126;
+  --surface-sunken: #0e2018;
+  --text: #ede6d3;
+  --text-muted: #a8b5a0;
+  --line: rgb(237 230 211 / 0.16);
+  --line-strong: rgb(237 230 211 / 0.4);
+  --accent: #e8c86a;
+  --accent-fill: var(--tea-400);
+  --cta: #f59a4c;
+  --cta-text: #2a1606;
+  --primary: #5f9e6c;
+  --primary-text: #0b1a14;
+  --success: #8cc979;
+  --info: #5fb3c4;
+  --danger: #e2675a;
+  --danger-text: #1a0806;
+  --stamp: #e8d77a;
+  --stamp-good: #8cc979;
+  --mist: #8fa597;
+  --focus: #e8d77a;
+  --shadow-paper: 2px 3px 0 rgb(0 0 0 / 0.45);
+  --shadow-lift: 3px 5px 0 rgb(0 0 0 / 0.5);
+  --firefly: #e8d77a;
 }
 
 @theme inline {
   --color-bg: var(--bg);
   --color-surface: var(--surface);
+  --color-raised: var(--surface-raised);
+  --color-sunken: var(--surface-sunken);
   --color-text: var(--text);
   --color-muted: var(--text-muted);
   --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
   --color-accent: var(--accent);
+  --color-accent-fill: var(--accent-fill);
   --color-cta: var(--cta);
+  --color-cta-text: var(--cta-text);
+  --color-primary: var(--primary);
+  --color-primary-text: var(--primary-text);
+  --color-success: var(--success);
+  --color-info: var(--info);
+  --color-danger: var(--danger);
+  --color-danger-text: var(--danger-text);
   --color-stamp: var(--stamp);
+  --color-stamp-good: var(--stamp-good);
   --color-forest: var(--forest-900);
   --color-moss: var(--moss-600);
+  --color-leaf: var(--leaf-400);
   --color-river: var(--river-600);
+  --color-clay: var(--clay-600);
+  --color-sunrise: var(--sunrise-500);
+  --radius-ticket: var(--radius-ticket);
+  --radius-control: var(--radius-control);
   --font-display: var(--font-tiro);
   --font-sans: var(--font-anek);
+}
+
+html {
+  color-scheme: light;
+}
+html[data-theme="dark"] {
+  color-scheme: dark;
 }
 
 body {
@@ -68,20 +131,55 @@ body {
   font-family: var(--font-anek), system-ui, sans-serif;
 }
 
-/* Paper grain: a tiny inline SVG noise texture, no image download. */
+:focus-visible {
+  outline: 2.5px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* ---------- Textures (inline SVG, no image downloads) ---------- */
 .paper-grain {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.12 0 0 0 0 0.16 0 0 0 0 0.14 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-/* Ticket notches: punched half-circles on both long sides. */
-.ticket-notch {
-  --notch: 14px;
-  mask:
-    radial-gradient(circle var(--notch) at 0 62%, #0000 98%, #000) left / 51% 100% no-repeat,
-    radial-gradient(circle var(--notch) at 100% 62%, #0000 98%, #000) right / 51% 100% no-repeat;
+/* Ruled notebook lines (ledger pages, field-notes forms). */
+.ruled {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 31px,
+    var(--line) 31px,
+    var(--line) 32px
+  );
 }
 
-/* Slow drifting mist for the hill scene. */
+/* Ticket notches: punched half-circles on both long sides. Position via --notch-y. */
+.ticket-notch {
+  --notch: 12px;
+  --notch-y: 50%;
+  mask:
+    radial-gradient(circle var(--notch) at 0 var(--notch-y), #0000 98%, #000) left / 51% 100%
+      no-repeat,
+    radial-gradient(circle var(--notch) at 100% var(--notch-y), #0000 98%, #000) right / 51% 100%
+      no-repeat;
+}
+
+/* Vertical perforation between a ticket body and its stub. */
+.perforation-v {
+  background-image: radial-gradient(circle 2.5px, var(--bg) 98%, transparent);
+  background-size: 100% 11px;
+  background-repeat: repeat-y;
+  background-position: center;
+}
+
+/* Torn paper top edge (field-notes modal). */
+.torn-top {
+  mask:
+    linear-gradient(#000, #000) 0 10px / 100% calc(100% - 10px) no-repeat,
+    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% 0 / 18px 10px
+      repeat-x;
+}
+
+/* ---------- Motion ---------- */
 @keyframes mist-drift {
   from {
     transform: translateX(-3%);
@@ -94,28 +192,91 @@ body {
   animation: mist-drift 14s ease-in-out infinite alternate;
 }
 
-/* Stamp press: lands once, slightly rotated. */
 @keyframes stamp-press {
   0% {
-    transform: scale(1.6) rotate(-14deg);
+    transform: scale(1.6) rotate(calc(var(--stamp-rot, -8deg) - 6deg));
     opacity: 0;
   }
   60% {
-    transform: scale(0.94) rotate(-8deg);
+    transform: scale(0.94) rotate(var(--stamp-rot, -8deg));
     opacity: 1;
   }
   100% {
-    transform: scale(1) rotate(-9deg);
+    transform: scale(1) rotate(var(--stamp-rot, -8deg));
     opacity: 1;
   }
 }
 .stamp-in {
-  animation: stamp-press 0.6s cubic-bezier(0.2, 0.8, 0.3, 1.2) 0.5s both;
+  animation: stamp-press 0.55s cubic-bezier(0.2, 0.8, 0.3, 1.2) var(--stamp-delay, 0s) both;
+}
+
+@keyframes footstep {
+  0%,
+  100% {
+    opacity: 0.15;
+  }
+  40% {
+    opacity: 1;
+  }
+}
+.footstep {
+  animation: footstep 1.6s ease-in-out infinite;
+}
+
+@keyframes needle-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  70% {
+    transform: rotate(400deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+.needle-spin {
+  transform-origin: 50% 50%;
+  animation: needle-spin 1.8s cubic-bezier(0.45, 0, 0.2, 1) infinite;
+}
+
+@keyframes firefly {
+  0%,
+  100% {
+    opacity: 0;
+    transform: translate(0, 0);
+  }
+  50% {
+    opacity: 0.9;
+    transform: translate(6px, -10px);
+  }
+}
+.firefly {
+  background: var(--firefly);
+  box-shadow: 0 0 10px 3px var(--firefly);
+  animation: firefly 5s ease-in-out infinite;
+}
+
+@keyframes paper-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+.paper-skeleton {
+  background: var(--surface-sunken);
+  animation: paper-pulse 1.4s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .mist,
-  .stamp-in {
+  .stamp-in,
+  .footstep,
+  .needle-spin,
+  .firefly,
+  .paper-skeleton {
     animation: none;
   }
 }

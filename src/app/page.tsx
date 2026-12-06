@@ -74,7 +74,7 @@ function Stamp() {
       <defs>
         <filter id="ink">
           <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" result="t" />
-          <feColorMatrix in="t" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.2 1.4" result="m" />
+          <feColorMatrix in="t" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.1 1.3" result="m" />
           <feComposite in="SourceGraphic" in2="m" operator="in" />
         </filter>
         <path id="ring" d="M60 60 m-41 0 a41 41 0 1 1 82 0 a41 41 0 1 1 -82 0" />

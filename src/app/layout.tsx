@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Anek_Bangla, Tiro_Bangla } from "next/font/google";
+import { themeInitScript } from "@/lib/theme";
 import "./globals.css";
 
 // Headings and big numbers: editorial serif with Bangla + Latin.
@@ -32,7 +33,15 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${tiro.variable} ${anek.variable} h-full antialiased`}>
+    <html
+      lang="en"
+      className={`${tiro.variable} ${anek.variable} h-full antialiased`}
+      suppressHydrationWarning
+    >
+      <head>
+        {/* Sets data-theme before paint: no flash of the wrong theme. */}
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
   );
