@@ -29,6 +29,8 @@ import { TrailPin } from "@/components/jungle/trail-pin";
 import { TrailTicket } from "@/components/jungle/trail-ticket";
 import { TrailTimeline } from "@/components/jungle/trail-timeline";
 import { formatTaka } from "@/lib/utils";
+import { CreateTripForm } from "@/components/trips/create-trip-form";
+import { getPlaces } from "@/lib/places";
 import { FieldNotesDemo } from "./field-notes-demo";
 
 export const metadata: Metadata = {
@@ -405,6 +407,21 @@ export default function StyleguidePage() {
             ))}
           </div>
         </section>
+
+        <section className="flex flex-col gap-5">
+          <VineHeading kicker="12 · Trip planner">Trip planner + District Picker</VineHeading>
+          <p className="text-sm text-muted">
+            Live demo of the Create Trip form. Submitting here asks you to log in.
+          </p>
+          <div
+            className="torn-top bg-surface px-5 pb-8 pt-10"
+            style={{ boxShadow: "var(--shadow-paper)" }}
+          >
+            <Suspense fallback={<PaperSkeleton className="h-64" />}>
+              <PlannerDemo />
+            </Suspense>
+          </div>
+        </section>
       </main>
 
       <div className="fixed inset-x-0 bottom-0 z-20">
@@ -414,4 +431,9 @@ export default function StyleguidePage() {
       </div>
     </div>
   );
+}
+
+async function PlannerDemo() {
+  const { districts, divisions } = await getPlaces();
+  return <CreateTripForm districts={districts} divisions={divisions} />;
 }

@@ -9,6 +9,7 @@ export type Viewer = {
   email: string;
   fullName: string;
   avatarUrl: string | null;
+  homeDistrict: { nameEn: string; nameBn: string } | null;
 };
 
 /**
@@ -25,15 +26,19 @@ export const getViewer = cache(async (): Promise<Viewer | null> => {
   const email = typeof claims.email === "string" ? claims.email : "";
   const { data: profile } = await supabase
     .from("profiles")
-    .select("full_name, avatar_url")
+    .select("full_name, avatar_url, home_district:districts(name_en, name_bn)")
     .eq("id", claims.sub)
     .maybeSingle();
+
+  // Untyped client: a to-one embed may be typed as an array, so accept both.
+  const home = Array.isArray(profile?.home_district) ? profile.home_district[0] : profile?.home_district;
 
   return {
     id: claims.sub,
     email,
     fullName: profile?.full_name || email.split("@")[0] || "Traveller",
     avatarUrl: profile?.avatar_url ?? null,
+    homeDistrict: home ? { nameEn: String(home.name_en), nameBn: String(home.name_bn) } : null,
   };
 });
 

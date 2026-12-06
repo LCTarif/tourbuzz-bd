@@ -270,7 +270,27 @@ body {
   animation: paper-pulse 1.4s ease-in-out infinite;
 }
 
+@keyframes leaf-fall {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(40px, 105vh, 0) rotate(var(--leaf-spin, 360deg));
+    opacity: 0.85;
+  }
+}
+.leaf-fall {
+  animation: leaf-fall 2.2s cubic-bezier(0.3, 0.1, 0.6, 1) forwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .leaf-confetti {
+    display: none;
+  }
   .mist,
   .stamp-in,
   .footstep,
