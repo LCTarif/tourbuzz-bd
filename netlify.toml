@@ -7,4 +7,4 @@
   # These NEXT_PUBLIC_* values are public by design (they ship in the browser bundle).
   # Netlify's secrets scanner must skip them, or the deploy fails with "Exposed secrets detected".
   # The list includes its own name (lesson from MessMate BD).
-  SECRETS_SCAN_OMIT_KEYS = "SECRETS_SCAN_OMIT_KEYS,NEXT_PUBLIC_SUPABASE_URL,NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY,NEXT_PUBLIC_SITE_URL,NEXT_PUBLIC_SUPPORT_EMAIL"
+  SECRETS_SCAN_OMIT_KEYS = "SECRETS_SCAN_OMIT_KEYS,NEXT_PUBLIC_SUPABASE_URL,NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY,NEXT_PUBLIC_SITE_URL,NEXT_PUBLIC_SUPPORT_EMAIL,NEXT_PUBLIC_GOOGLE_AUTH"

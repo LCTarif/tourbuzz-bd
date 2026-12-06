@@ -14,7 +14,7 @@ Deadline: **31 Dec 2026**. Plan: `CLAUDE.md` (v9). Long-term vision: `docs/FULL_
 |---|---|---|---|
 | 1 | 8 Dec | Setup, coming-soon page, GitHub, Supabase | done (Netlify link waits for 1 user click) |
 | 2 | 9 Dec | Design system + /styleguide | done |
-| 3 | 10 Dec | Login + auth | next |
+| 3 | 10 Dec | Login + auth | built + checked locally; full sign-in test waits on a real inbox (see Known issues) |
 | 4 | 11 Dec | Database + RLS + 64 districts | |
 | 5–6 | 12–13 Dec | Dashboard, create trip, invite/join | |
 | 7–8 | 14–15 Dec | Confirmation, voting, itinerary, packing | |
@@ -28,3 +28,8 @@ Deadline: **31 Dec 2026**. Plan: `CLAUDE.md` (v9). Long-term vision: `docs/FULL_
 ## Known issues
 - Netlify import needs the user to click "GitHub" once (popup blocked in the in-app browser)
 - Supabase project: tourbuzz-bd (ref qblszzavwfvhrsqfhnhq, Singapore, org TourBuzz, Free); RLS auto-on for new tables; API grants done in migrations
+- Migration `0001_profiles.sql` ran in Supabase on 7 Dec 2026 (profiles table, RLS, sign-up trigger)
+- Supabase Auth URLs: Site URL `http://localhost:3101`, redirects `http://localhost:3101/**` and `http://localhost:3000/**`. Add the Netlify URL after deploy and switch Site URL to it.
+- Sign-up with a test address fails: Supabase rejects `example.com` and the default mailer only sends to project team e-mails. Full sign-up/login test needs either Gmail SMTP (user creates an app password) or a sign-up with the owner's own e-mail and one click on the confirm link.
+- E-mail templates can only be edited after custom SMTP is set; until then links come back as `?code=` and `/auth/confirm` handles them.
+- Google sign-in is built but hidden until the provider is set up (`NEXT_PUBLIC_GOOGLE_AUTH=on`).

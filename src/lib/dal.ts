@@ -1,0 +1,45 @@
+import "server-only";
+import { redirect } from "next/navigation";
+import { cache } from "react";
+import { createClient } from "./supabase/server";
+
+/** The signed-in person, narrowed to what pages need. Never the raw session. */
+export type Viewer = {
+  id: string;
+  email: string;
+  fullName: string;
+  avatarUrl: string | null;
+};
+
+/**
+ * Data Access Layer entry point: verifies the session (JWT checked by getClaims)
+ * and reads the viewer's own profile row (RLS: "profiles: read own").
+ * Cached per request, so many components can call it.
+ */
+export const getViewer = cache(async (): Promise<Viewer | null> => {
+  const supabase = await createClient();
+  const { data } = await supabase.auth.getClaims();
+  const claims = data?.claims;
+  if (!claims?.sub) return null;
+
+  const email = typeof claims.email === "string" ? claims.email : "";
+  const { data: profile } = await supabase
+    .from("profiles")
+    .select("full_name, avatar_url")
+    .eq("id", claims.sub)
+    .maybeSingle();
+
+  return {
+    id: claims.sub,
+    email,
+    fullName: profile?.full_name || email.split("@")[0] || "Traveller",
+    avatarUrl: profile?.avatar_url ?? null,
+  };
+});
+
+/** Like getViewer, but sends signed-out visitors to /login. */
+export async function requireViewer(next = "/basecamp"): Promise<Viewer> {
+  const viewer = await getViewer();
+  if (!viewer) redirect(`/login?next=${encodeURIComponent(next)}`);
+  return viewer;
+}
