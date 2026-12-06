@@ -15,7 +15,7 @@ Deadline: **31 Dec 2026**. Plan: `CLAUDE.md` (v9). Long-term vision: `docs/FULL_
 | 1 | 8 Dec | Setup, coming-soon page, GitHub, Supabase | done (Netlify link waits for 1 user click) |
 | 2 | 9 Dec | Design system + /styleguide | done |
 | 3 | 10 Dec | Login + auth | built + checked locally; full sign-in test waits on a real inbox (see Known issues) |
-| 4 | 11 Dec | Database + RLS + 64 districts | |
+| 4 | 11 Dec | Database + RLS + 64 districts | done: 8 migrations live (38 tables, 0 without RLS, 83 policies), 57 PGlite DB tests |
 | 5–6 | 12–13 Dec | Dashboard, create trip, invite/join | |
 | 7–8 | 14–15 Dec | Confirmation, voting, itinerary, packing | |
 | 9–12 | 16–19 Dec | Expenses, settle-up, chanda, transport, budget, weather | |
@@ -33,3 +33,7 @@ Deadline: **31 Dec 2026**. Plan: `CLAUDE.md` (v9). Long-term vision: `docs/FULL_
 - Sign-up with a test address fails: Supabase rejects `example.com` and the default mailer only sends to project team e-mails. Full sign-up/login test needs either Gmail SMTP (user creates an app password) or a sign-up with the owner's own e-mail and one click on the confirm link.
 - E-mail templates can only be edited after custom SMTP is set; until then links come back as `?code=` and `/auth/confirm` handles them.
 - Google sign-in is built but hidden until the provider is set up (`NEXT_PUBLIC_GOOGLE_AUTH=on`).
+- Day 4 (7 Dec 2026): migrations 0002–0008 ran on the live database after the ER diagram (`docs/ER_DIAGRAM.md`) was approved. Local checks: `npm run db:test` (PGlite, Supabase shim in `db/supabase-shim.sql`).
+- Ledger member foreign keys cascade only when the whole trip is deleted; while the trip exists the append-only trigger blocks any edit or delete. Side effect to handle before launch: deleting a user account that has money history is blocked (needs an "anonymise account" flow).
+- `weather_cache` has no write grant for the app; Day 12 decides between a server-only key and Next.js caching.
+- Guardian link: after "Bari pouchhe gechhi" the link stops showing details and only says the traveller reached home.
