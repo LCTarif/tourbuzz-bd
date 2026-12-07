@@ -24,11 +24,15 @@ export const getViewer = cache(async (): Promise<Viewer | null> => {
   if (!claims?.sub) return null;
 
   const email = typeof claims.email === "string" ? claims.email : "";
-  const { data: profile } = await supabase
+  // Name the FK: visited_districts makes a second profiles↔districts path (PGRST201).
+  const { data: profile, error } = await supabase
     .from("profiles")
-    .select("full_name, avatar_url, home_district:districts(name_en, name_bn)")
+    .select(
+      "full_name, avatar_url, home_district:districts!profiles_home_district_id_fkey(name_en, name_bn)",
+    )
     .eq("id", claims.sub)
     .maybeSingle();
+  if (error) console.error("getViewer: profile read failed", error.code, error.message);
 
   // Untyped client: a to-one embed may be typed as an array, so accept both.
   const home = Array.isArray(profile?.home_district) ? profile.home_district[0] : profile?.home_district;

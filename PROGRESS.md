@@ -14,9 +14,9 @@ Deadline: **31 Dec 2026**. Plan: `CLAUDE.md` (v9). Long-term vision: `docs/FULL_
 |---|---|---|---|
 | 1 | 8 Dec | Setup, coming-soon page, GitHub, Supabase | done (Netlify link waits for 1 user click) |
 | 2 | 9 Dec | Design system + /styleguide | done |
-| 3 | 10 Dec | Login + auth | built + checked locally; full sign-in test waits on a real inbox (see Known issues) |
+| 3 | 10 Dec | Login + auth | done: real sign-up (owner Gmail) → confirm → login → logout tested 7 Dec |
 | 4 | 11 Dec | Database + RLS + 64 districts | done: 8 migrations live (38 tables, 0 without RLS, 83 policies), 57 PGlite DB tests |
-| 5 | 12 Dec | Basecamp dashboard, District Picker, Create Trip + leaf confetti | built + checked locally (migration 0009 live, 60 DB tests); real create-trip run waits on the sign-in test |
+| 5 | 12 Dec | Basecamp dashboard, District Picker, Create Trip + leaf confetti | built + checked locally (migration 0009 live, 60 DB tests); real trip created with the owner account (Dhaka → Khagrachhari, code shown) |
 | 6 | 13 Dec | Trip room, invite/join | |
 | 7–8 | 14–15 Dec | Confirmation, voting, itinerary, packing | |
 | 9–12 | 16–19 Dec | Expenses, settle-up, chanda, transport, budget, weather | |
@@ -39,3 +39,5 @@ Deadline: **31 Dec 2026**. Plan: `CLAUDE.md` (v9). Long-term vision: `docs/FULL_
 - `weather_cache` has no write grant for the app; Day 12 decides between a server-only key and Next.js caching.
 - Guardian link: after "Bari pouchhe gechhi" the link stops showing details and only says the traveller reached home.
 - Day 5 (7 Dec 2026): `0009_trip_create.sql` live (start district, cover scene, budget row, `my_trips()`). Basecamp tickets are not links yet; the trip room comes on Day 6. Home district is shown on Basecamp, but the profile page to set it is still to build.
+- Confirm links come back as `?code=` (PKCE). Opened in a different browser than the sign-up (for example the Gmail app), the code cannot be exchanged, but Supabase has already confirmed the e-mail, so `/auth/confirm` now sends people to login with a friendly "Email confirm hoye gese" note. Proper fix with custom SMTP: switch the templates to `token_hash` links.
+- `profiles` has two paths to `districts` (home district + visited_districts); embeds must name the FK (`districts!profiles_home_district_id_fkey`).

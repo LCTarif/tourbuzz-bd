@@ -25,6 +25,7 @@ export async function GET(request: NextRequest) {
 
   const supabase = await createClient();
   let ok = false;
+  let failure = "link";
 
   if (tokenHash && type && OTP_TYPES.includes(type)) {
     const { error } = await supabase.auth.verifyOtp({ type, token_hash: tokenHash });
@@ -32,9 +33,12 @@ export async function GET(request: NextRequest) {
   } else if (code) {
     const { error } = await supabase.auth.exchangeCodeForSession(code);
     ok = !error;
+    // A ?code= link only works in the browser that asked for it. Supabase has already
+    // confirmed the e-mail by now, so the person just needs to log in here.
+    if (error) failure = "other-browser";
   }
 
   // A recovery link always continues to the new-password page.
-  const target = ok ? (type === "recovery" ? "/reset-password" : next) : "/login?error=link";
+  const target = ok ? (type === "recovery" ? "/reset-password" : next) : `/login?error=${failure}`;
   return NextResponse.redirect(new URL(target, request.nextUrl.origin));
 }

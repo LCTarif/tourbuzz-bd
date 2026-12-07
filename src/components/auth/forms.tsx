@@ -15,6 +15,10 @@ const GOOGLE_ON = process.env.NEXT_PUBLIC_GOOGLE_AUTH === "on";
 /** Messages for ?error= / ?signed_out= on the login page. */
 const NOTICES: Record<string, { tone: "error" | "ok"; text: string }> = {
   link: { tone: "error", text: "Link ta kaj korche na ba meyad shesh. Abar chesta koro." },
+  "other-browser": {
+    tone: "ok",
+    text: "Email confirm hoye gese! Link ta onno browser e khulechho, tai ekhane email ar password diye login koro. (Password reset er link hole, je browser e reset chaiyechile sekhane kholo.)",
+  },
   oauth: { tone: "error", text: "Google diye login hoy nai. Abar chesta koro." },
   session: { tone: "error", text: "Session shesh hoye gese. Abar login koro." },
   signed_out: { tone: "ok", text: "Logout hoye gecho. Abar dekha hobe trail e!" },
